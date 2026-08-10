@@ -1,13 +1,13 @@
 from django.shortcuts import render
 import requests
+import os
 
 def chatbot(request):
 
     answer = ""
 
     if request.method == "POST":
-
-        api_key = "AIzaSyBhX2qBR4v_QDprjWXnIU3V8bMa0qpl8jE"
+        api_key = os.getenv("GEMINI_API_KEY", "your_fallback_key")
 
         URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key={api_key}"
 
